@@ -1,0 +1,13 @@
+# NetBeans / Ant build outputs
+build/
+dist/
+nbproject/private/
+
+# Runtime local user data generated during execution (keep sample/docs clean)
+data/
+
+# OS / IDE files
+*.class
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="DailyExpenseTracker-impl" default="default" basedir="..">
+    <target name="-pre-init"/>
+    <target name="-init-private">
+        <property file="nbproject/private/config.properties"/>
+        <property file="nbproject/private/private.properties"/>
+    </target>
+    <target name="-init-project" depends="-pre-init,-init-private">
+        <property file="nbproject/project.properties"/>
+    </target>
+    <target name="init" depends="-init-project"/>
+
+    <target name="default" depends="jar" description="Build whole project."/>
+
+    <target name="compile" depends="init" description="Compile main Java sources.">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               includeantruntime="false"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               debug="${javac.debug}"/>
+    </target>
+
+    <target name="jar" depends="compile" description="Build executable JAR.">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile" description="Run the Java Swing application.">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath path="${run.classpath}"/>
+        </java>
+    </target>
+
+    <target name="compile-test" depends="compile" description="Compile test sources.">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}"
+               destdir="${build.test.classes.dir}"
+               includeantruntime="false"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               debug="${javac.debug}">
+            <classpath path="${javac.test.classpath}"/>
+        </javac>
+    </target>
+
+    <target name="test" depends="compile-test" description="Run automated backend tests.">
+        <java classname="com.expensetracker.ExpenseServiceTest" fork="true" failonerror="true">
+            <classpath path="${run.test.classpath}"/>
+        </java>
+    </target>
+
+    <target name="clean" depends="init" description="Clean build and distribution artifacts.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
